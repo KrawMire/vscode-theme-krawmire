@@ -1,0 +1,8 @@
+.vscode/**
+.gitignore
+scripts/**
+src/**
+samples/**
+**/*.vsix
+**/.DS_Store
+node_modules/**

@@ -1,0 +1,12 @@
+{
+  "name": "orders",
+  "version": "1.4.2",
+  "private": true,
+  "replicas": 3,
+  "owner": null,
+  "ports": [8080, 9090],
+  "env": {
+    "LOG_LEVEL": "info",
+    "PATTERN": "^[a-z]+\\d*$"
+  }
+}
