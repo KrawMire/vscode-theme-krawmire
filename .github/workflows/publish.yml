@@ -1,0 +1,56 @@
+name: Publish theme
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  VSCE: '@vscode/vsce@4.1.1'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check tag matches package.json version
+        if: github.ref_type == 'tag'
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Build themes
+        run: npm run build
+
+      - name: Check themes
+        run: npm run check
+
+      - name: Fail if generated themes are out of date
+        run: git diff --exit-code -- themes/
+
+      - name: Package
+        run: npx --yes "$VSCE" package --githubBranch "$GITHUB_SHA" --out krawmire-theme.vsix
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krawmire-theme-vsix
+          path: krawmire-theme.vsix
+
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes "$VSCE" publish --oidc --packagePath krawmire-theme.vsix --skip-duplicate
