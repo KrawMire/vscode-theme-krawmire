@@ -1,0 +1,60 @@
+{
+  "name": "krawmire-theme",
+  "displayName": "KrawMire Theme",
+  "description": "Calm systems, clear boundaries. A neo-brutalist theme with one accent: KrawMire Carbon (dark) and KrawMire Bone (light).",
+  "version": "1.0.0",
+  "publisher": "krawmire",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/KrawMire/vscode-theme-krawmire#readme",
+  "pricing": "Free",
+  "bugs": {
+    "url": "https://github.com/KrawMire/vscode-theme-krawmire/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "brutalist",
+    "neo-brutalist",
+    "krawmire",
+    "light theme",
+    "dark theme",
+    "minimal",
+    "lime"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KrawMire/vscode-theme-krawmire.git"
+  },
+  "galleryBanner": {
+    "color": "#2A2C30",
+    "theme": "dark"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "vscode:prepublish": "node scripts/build.mjs && node scripts/check.mjs",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "KrawMire Carbon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/krawmire-carbon-color-theme.json"
+      },
+      {
+        "label": "KrawMire Bone",
+        "uiTheme": "vs",
+        "path": "./themes/krawmire-bone-color-theme.json"
+      }
+    ]
+  }
+}

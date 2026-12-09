@@ -6,3 +6,5 @@ samples/**
 **/*.vsix
 **/.DS_Store
 node_modules/**
+images/**
+!images/icon.png
